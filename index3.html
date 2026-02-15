@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Carta de Amor</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Pacifico', cursive;
+    overflow:hidden;
+    background: linear-gradient(270deg, #ff9a9e, #fad0c4, #ffdde1);
+    background-size: 800% 800%;
+    animation: fondoAnimado 12s ease infinite;
+}
+
+@keyframes fondoAnimado {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* corazones */
+.corazon{
+    position:fixed;
+    bottom:-50px;
+    font-size:20px;
+    color:#ff4d6d;
+    animation: flotar linear infinite;
+}
+
+@keyframes flotar{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-110vh);
+        opacity:0;
+    }
+}
+
+.contenedor{
+    background:#ffd6e0;
+    padding:30px;
+    border-radius:20px;
+    width:80%;
+    max-width:600px;
+    box-shadow:0 0 20px rgba(0,0,0,0.2);
+    text-align:center;
+    z-index:2;
+}
+
+input{
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:18px;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:8px;
+    background:#ff6b81;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#ff4757;
+}
+
+.carta{
+    display:none;
+    text-align:left;
+    font-size:22px;
+    line-height:1.7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <div id="login">
+        <h2>Ingresa la contraseña 💌</h2>
+        <input type="password" id="password" placeholder="Contraseña">
+        <br><br>
+        <button onclick="verificar()">Entrar</button>
+        <p id="error" style="color:red;"></p>
+    </div>
+
+    <div id="carta" class="carta">
+        <h2>De: Octavio</h2>
+        <h2>Para: Gisela</h2>
+
+        <p>
+        me enamore de ti cuando en taller yo estaba solo y tu hiibas conmigo y recostabas tu cabeza en mi hombro y pues me empezaste a platicar y sentia bonito por tener a alguien q enverdad queria hablarme y pues empezaste a ver mis gustos como cuando jugaba maincraft y tu intentabas jugar y pues me empeze a enamorar y quede totalmente flechado cuando en un evento de la escuela traias tu cabello largo y pues me quede enamorado y ya de ahi empezamos a hablar mas y pues te mande mensaje nos volvimos mas cercanos y terminaste siendo mi niña y solo quiero decir q estoy agradecido de q estes conmigo y q te amo mucho muchisimo.
+        </p>
+    </div>
+
+</div>
+
+<script>
+function verificar(){
+    var pass = document.getElementById("password").value;
+    if(pass === "michi22"){
+        document.getElementById("login").style.display = "none";
+        document.getElementById("carta").style.display = "block";
+    }else{
+        document.getElementById("error").innerText = "Contraseña incorrecta";
+    }
+}
+
+function crearCorazon(){
+    const corazon = document.createElement("div");
+    corazon.classList.add("corazon");
+    corazon.innerHTML = "❤";
+    corazon.style.left = Math.random()*100 + "vw";
+    corazon.style.animationDuration = (Math.random()*3+4)+"s";
+    document.body.appendChild(corazon);
+
+    setTimeout(()=>{
+        corazon.remove();
+    },7000);
+}
+
+setInterval(crearCorazon, 400);
+</script>
+
+</body>
+</html>
